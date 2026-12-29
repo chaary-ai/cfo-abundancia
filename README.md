@@ -17,7 +17,7 @@ Conversa do teste automático, rodada como se fosse 28/12, com valores fictício
 
 ## O problema
 
-Fechar o mês no positivo não garante nada: o dinheiro pode acabar no dia 10 e voltar só no dia 20. O agente simula dia a dia, acha o ponto mais apertado e calcula o limite a partir dele. Quando a conta não fecha, diz quanto falta e até que dia.
+Um mês que fecha no positivo ainda pode ter dias sem dinheiro: o saldo acaba no dia 10 e só volta no dia 20. O agente simula dia a dia, acha o ponto mais apertado e calcula o limite a partir dele. Quando a conta não fecha, diz quanto falta e até que dia.
 
 ## Como funciona
 
@@ -26,7 +26,7 @@ a cada 10 s ──► busca mensagens no Telegram ──► entende e calcula �
 todo dia 7h30 ─────────────────────────────► monta o resumo ───────► responde
 ```
 
-Comandos: `saldo`, `entrada`, `conta`, `gastei`, `recebi`, `hoje`, `morango` (semana), `ano` (12 meses), `apagar` e `apresentação`.
+Comandos: `saldo`, `entrada`, `conta`, `gastei`, `recebi`, `hoje`, `semana`, `ano` (12 meses), `apagar` e `apresentação`.
 
 ## Decisões e por quê
 
@@ -40,7 +40,7 @@ Comandos: `saldo`, `entrada`, `conta`, `gastei`, `recebi`, `hoje`, `morango` (se
 
 ## O que deu errado
 
-A primeira versão, no WhatsApp, vivia só na conta de teste do n8n na nuvem. O teste acabou e os fluxos se perderam, sem cópia. Esta foi refeita do zero, e tudo o que ela precisa para subir de novo está neste repositório.
+A primeira versão, no WhatsApp, ficava em uma conta de teste do n8n na nuvem, sem cópia dos fluxos, e se perdeu quando o período acabou. Reconstruí o projeto do zero, e este repositório guarda tudo o que é preciso para colocá-lo no ar de novo.
 
 ## Testes
 
@@ -49,7 +49,7 @@ node tests/teste_regras.js                 # regras e contas
 N8N=caminho/do/n8n node tests/teste_fluxo.js   # fluxo inteiro no n8n, com um Telegram simulado
 ```
 
-O segundo reenvia as mesmas mensagens várias vezes e inclui um desconhecido, para conferir que ele não repete resposta nem fala com estranhos.
+O segundo reenvia as mesmas mensagens várias vezes e inclui um desconhecido, para conferir que o agente não repete resposta e ignora quem não é o dono.
 
 ## Rodar
 
@@ -62,9 +62,9 @@ O segundo reenvia as mesmas mensagens várias vezes e inclui um desconhecido, pa
 ## O que ainda não faz
 
 - Só funciona com o computador ligado.
-- Os dados ficam no n8n deste computador, sem cópia automática.
+- Os dados ficam no computador onde o n8n roda, sem cópia automática.
 - Entende comandos, não conversa livre.
 
-Construí usando IA como ferramenta.
+Construído com apoio de IA. Defini o problema e as regras, tomei as decisões acima e testei o resultado.
 
 Charlotte Venditti Hebling · [Charkali](https://charkali.pages.dev)

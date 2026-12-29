@@ -13,7 +13,7 @@ assert.match(r('hoje'), /Falta R\$ 1\.100,00 até 10\/01/);   // fecha o mês no
 r('saldo 1500');
 assert.match(r('hoje'), /até R\$ 16,66 por dia/);             // (1500 - 1200) / 18 dias, até a véspera do salário
 assert.match(r('gastei 150 mercado'), /R\$ 8,33 por dia/);
-assert.match(r('morango'), /Saiu: R\$ 150,00/);
+assert.match(r('semana'), /Saiu: R\$ 150,00/);
 assert.strictEqual(r('ano').split('\n').length, 13);
 r('conta 10 1000 Aluguel');                                    // repetir o nome atualiza
 assert.strictEqual(e.contas.length, 1);

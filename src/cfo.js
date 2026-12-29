@@ -66,7 +66,7 @@ conta 10 1200 aluguel    (todo dia 10)
 gastei 35 mercado
 recebi 500 cliente
 hoje
-morango   (panorama da semana)
+semana    (panorama da semana)
 ano       (12 meses)
 apagar aluguel
 apresentação`;
@@ -102,7 +102,7 @@ function responder(estado, texto, hoje) {
     return antes > estado.contas.length + estado.entradas.length ? 'Apagado: ' + n : 'Não achei: ' + n;
   }
   if (cmd === 'hoje' || cmd === 'saldo') return relatorio(estado, hoje);
-  if (cmd === 'morango') return semana(estado, hoje);
+  if (cmd === 'semana') return semana(estado, hoje);
   if (cmd === 'ano') return ano(estado, hoje);
   return AJUDA;
 }
